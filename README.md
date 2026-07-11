@@ -1,15 +1,18 @@
 # Matrishka
 
-> **Hide videos inside videos.** A cover video plays normally in any player; the hidden secret is decrypted and streamed on-the-fly with a password.
+> **Hide one video inside another.** A cover video plays normally in any player; the hidden secret is decrypted and streamed on-the-fly with a password — and the secret can be **any file**, not just video.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)
 ![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-informational.svg)
 
-Matrishka embeds one encrypted video inside another. The cover plays normally in any media
-player; the hidden secret is decrypted on-the-fly through a local HTTP loopback and streamed
-to a player — nothing is ever written to disk in the clear. See the **Threat model** section
-below for what this does and does not protect against.
+Matrishka's flagship trick is **video-in-video**: it embeds one encrypted video inside another.
+The cover plays normally in any media player, while the hidden video is decrypted on-the-fly
+through a local HTTP loopback and streamed to a player — nothing is ever written to disk in the
+clear. But the secret isn't limited to video: you can stash **any files** — documents, archives,
+photos, anything — inside a cover video, and recover them later with a password (files-mode packs
+several under one master password). See the **Threat model** section below for what this does and
+does not protect against.
 
 ## Status
 
