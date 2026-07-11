@@ -14,6 +14,14 @@ photos, anything — inside a cover video, and recover them later with a passwor
 several under one master password). See the **Threat model** section below for what this does and
 does not protect against.
 
+## Screenshots
+
+| Pick an action | Hide videos | Extract |
+|:---:|:---:|:---:|
+| ![Landing screen](docs/screenshots/landing.png) | ![Hide videos](docs/screenshots/hide.png) | ![Extract](docs/screenshots/extract.png) |
+
+The same executable is also a full CLI (see below) — the GUI just wraps it.
+
 ## Status
 
 MVP — chunk-based AEAD + multi-format cover support. Built and smoke-tested on Linux (.NET 10). Should work on Windows; not exhaustively tested there.
