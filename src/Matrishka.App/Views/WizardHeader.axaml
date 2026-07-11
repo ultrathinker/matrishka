@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Matrishka.App.Views.WizardHeader">
+    <DockPanel LastChildFill="True" Margin="0,0,0,16">
+        <Button Name="BackButton" DockPanel.Dock="Left" Content="← Back" Padding="10,4" />
+        <TextBlock Name="TitleText" VerticalAlignment="Center" Margin="16,0,0,0"
+                   FontSize="18" FontWeight="SemiBold" />
+    </DockPanel>
+</UserControl>

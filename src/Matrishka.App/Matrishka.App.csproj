@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe hides the Windows console window on launch. On Linux/macOS this is a no-op.
+         CLI invocations attach to the parent console at runtime via AttachConsole. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Matrishka.App</RootNamespace>
+    <AssemblyName>matrishka</AssemblyName>
+
+    <!-- Product metadata (embedded in the binary's file properties) -->
+    <Product>Matrishka</Product>
+    <Authors>universeissilent42</Authors>
+    <Description>Hide encrypted videos inside cover videos; play the secret on-the-fly with a password.</Description>
+    <Version>0.3.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/ultrathinker/matrishka</RepositoryUrl>
+    <Copyright>Copyright (c) 2026 universeissilent42</Copyright>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <PublishSingleFile Condition="'$(PublishSingleFile)' == ''">true</PublishSingleFile>
+    <SelfContained Condition="'$(SelfContained)' == ''">true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Matrishka.Cli\Matrishka.Cli.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.4" />
+    <!-- Override the transitive Tmds.DBus.Protocol 0.20.0 (pulled in by Avalonia.X11 on
+         Linux) which carries GHSA-xrw6-gwf8-vvr9 (high severity). 0.21.x is patched. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+  </ItemGroup>
+
+  <!-- Runtime asset bundled into the .exe — only the one PNG Window.Icon loads via avares://.
+       The full multi-platform icon set (Assets/icon/windows/app.ico, Assets/icon/macos/app.icns,
+       Assets/icon/linux/*.png) stays on disk for build / packaging time and is NOT bundled,
+       to keep the single-file exe lean. -->
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\icon\icon_512.png" />
+  </ItemGroup>
+
+  <!-- Windows: embed the multi-resolution .ico into the .exe so Explorer / taskbar / alt-tab
+       all get a crisp matryoshka regardless of zoom. Only meaningful for win-x64 builds — on
+       Linux/macOS the OS pulls the icon from a .desktop / .app bundle instead. -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) Or '$(RuntimeIdentifier.StartsWith(`win`))' == 'true'">
+    <ApplicationIcon>Assets\icon\windows\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>

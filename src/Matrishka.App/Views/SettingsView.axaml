@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Matrishka.App.Views"
+             x:Class="Matrishka.App.Views.SettingsView">
+
+    <Grid RowDefinitions="Auto,*" Margin="20">
+
+        <v:WizardHeader Grid.Row="0" Name="Header" Title="Settings" />
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="18">
+
+                <!-- Logging -->
+                <Border Padding="14" CornerRadius="8"
+                        Background="{DynamicResource SystemRegionBrush}"
+                        BorderBrush="{DynamicResource SystemBaseMediumLowColor}" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Logging" FontWeight="SemiBold" FontSize="15" />
+                        <TextBlock TextWrapping="Wrap" Opacity="0.7" FontSize="12"
+                                   Text="When enabled, every launch writes a log file to the folder shown below. Includes pack/extract/play details and captured stdout/stderr from the player (useful for diagnosing mpv crashes). Default: off." />
+
+                        <ToggleSwitch Name="LoggingToggle" OnContent="Enabled" OffContent="Disabled"
+                                      Checked="OnLoggingToggled" Unchecked="OnLoggingToggled" />
+
+                        <TextBlock Text="Log directory:" Margin="0,8,0,0" FontWeight="SemiBold" FontSize="12" />
+                        <DockPanel LastChildFill="True">
+                            <Button DockPanel.Dock="Right" Content="Open folder" Click="OnOpenLogsFolder" />
+                            <TextBox Name="LogDirText" IsReadOnly="True" />
+                        </DockPanel>
+
+                        <TextBlock Name="CurrentLogText" TextWrapping="Wrap" Opacity="0.7" FontSize="12" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- KDF strength -->
+                <Border Padding="14" CornerRadius="8"
+                        Background="{DynamicResource SystemRegionBrush}"
+                        BorderBrush="{DynamicResource SystemBaseMediumLowColor}" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Key-derivation strength" FontWeight="SemiBold" FontSize="15" />
+                        <TextBlock TextWrapping="Wrap" Opacity="0.7" FontSize="12"
+                                   Text="Argon2id is the password-stretching function that turns your password into an encryption key. Higher strength = exponentially slower brute-force for an attacker, AND a longer wait when you pack/open. The setting is recorded inside each file you create, so files made with 'paranoid' will still open at 'paranoid' cost even after you change this setting. Applies to every new pack operation." />
+
+                        <DockPanel LastChildFill="True">
+                            <TextBlock Text="Strength:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <ComboBox Name="KdfCombo" SelectionChanged="OnKdfChanged">
+                                <ComboBoxItem Content="Fast (~0.5s — testing / weak passwords expected)" />
+                                <ComboBoxItem Content="Normal (~1s — recommended for everyday use)" />
+                                <ComboBoxItem Content="Paranoid (~4s — strong passphrases only)" />
+                            </ComboBox>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Filename patterns -->
+                <Border Padding="14" CornerRadius="8"
+                        Background="{DynamicResource SystemRegionBrush}"
+                        BorderBrush="{DynamicResource SystemBaseMediumLowColor}" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Output filename patterns" FontWeight="SemiBold" FontSize="15" />
+                        <TextBlock TextWrapping="Wrap" Opacity="0.7" FontSize="12"
+                                   Text="Templates used by Hide / Extract to name the files they produce. Three merge fields are available:" />
+                        <TextBlock TextWrapping="Wrap" Opacity="0.7" FontSize="12">
+                            • <Run FontFamily="Consolas" FontWeight="SemiBold">{xyz}</Run> — three random alphanumerics, regenerated on filename collisions (never silently overwrites).<LineBreak/>
+                            • <Run FontFamily="Consolas" FontWeight="SemiBold">{FileName}</Run> — base name of the cover (for pack) or destination hint (for extract).<LineBreak/>
+                            • <Run FontFamily="Consolas" FontWeight="SemiBold">{ext}</Run> — file extension including the dot.
+                        </TextBlock>
+
+                        <TextBlock Text="Encrypted (Hide) output:" FontWeight="SemiBold" FontSize="12" Margin="0,6,0,0" />
+                        <TextBox Name="EncodedPatternBox" Watermark="Encoded_{xyz}_{FileName}{ext}" LostFocus="OnPatternLostFocus" />
+
+                        <TextBlock Text="Recovered (Extract) output:" FontWeight="SemiBold" FontSize="12" Margin="0,6,0,0" />
+                        <TextBox Name="RecoveredPatternBox" Watermark="recovered_{xyz}_{FileName}{ext}" LostFocus="OnPatternLostFocus" />
+
+                        <TextBlock Name="PatternPreview" TextWrapping="Wrap" Opacity="0.7" FontSize="11" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Settings file -->
+                <Border Padding="14" CornerRadius="8"
+                        Background="{DynamicResource SystemRegionBrush}"
+                        BorderBrush="{DynamicResource SystemBaseMediumLowColor}" BorderThickness="1">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Settings file" FontWeight="SemiBold" FontSize="15" />
+                        <TextBlock Name="SettingsPathText" TextWrapping="Wrap" Opacity="0.7" FontSize="12" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Name="StatusText" Opacity="0.8" FontSize="12" TextWrapping="Wrap" />
+
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,49 @@
+# === .NET build artifacts ===
+bin/
+obj/
+dist/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# === Secrets / keys (never commit) ===
+.env
+*.pem
+*.pfx
+*.key
+*.keystore
+*.p12
+
+# === AI agent context (never commit) ===
+CLAUDE.md
+AGENTS.md
+QWEN.md
+GEMINI.md
+.cursorrules
+.cursor/
+
+# === Dev artifacts / scratch ===
+_docs/
+_reports/
+_repro/
+tmp/
+plan.md
+_prompt*.txt
+_status*.txt
+_*.log
+_kilo_*.md
+_review_*.md
+_publication_report.md
+
+# === Test fixtures (large MP4s, personal content from USB) ===
+test-files/
+
+# === Pack temp files ===
+*.mp4.tmp
+
+# === OS junk ===
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,105 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Matrishka.App.Views.LandingView">
+
+    <UserControl.Styles>
+        <Style Selector="Button.Card">
+            <Setter Property="Width" Value="270" />
+            <Setter Property="Height" Value="160" />
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.Card TextBlock.Icon">
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style Selector="Button.Card TextBlock.Title">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="Button.Card.Highlight">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+
+        <TextBlock Grid.Row="0"
+                   Text="What do you want to do?"
+                   FontSize="22" FontWeight="Light"
+                   HorizontalAlignment="Center"
+                   Margin="0,24,0,24" />
+
+        <UniformGrid Grid.Row="1" Columns="3" Rows="2"
+                     HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <Button Classes="Card" Name="HideButton" Click="OnHideClicked"
+                    DragDrop.AllowDrop="True">
+                <StackPanel>
+                    <TextBlock Classes="Icon" Text="🔒" />
+                    <TextBlock Classes="Title" Text="Hide a Video inside&#10;another Video-File" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="Card" Name="ExtractButton" Click="OnExtractClicked"
+                    DragDrop.AllowDrop="True">
+                <StackPanel>
+                    <TextBlock Classes="Icon" Text="💾" />
+                    <TextBlock Classes="Title" Text="Extract Video from&#10;a Secret Video-File" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="Card" Name="OpenButton" Click="OnOpenClicked"
+                    DragDrop.AllowDrop="True">
+                <StackPanel>
+                    <TextBlock Classes="Icon" Text="▶" />
+                    <TextBlock Classes="Title" Text="Open Secret Video" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="Card" Name="FilesHideButton" Click="OnFilesHideClicked"
+                    DragDrop.AllowDrop="True">
+                <StackPanel>
+                    <TextBlock Classes="Icon" Text="📦" />
+                    <TextBlock Classes="Title" Text="Hide files inside&#10;a video" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="Card" Name="FilesRecoverButton" Click="OnFilesRecoverClicked"
+                    DragDrop.AllowDrop="True">
+                <StackPanel>
+                    <TextBlock Classes="Icon" Text="📂" />
+                    <TextBlock Classes="Title" Text="Recover files from&#10;a matrishka" />
+                </StackPanel>
+            </Button>
+
+            <Button Classes="Card" Name="ScanButton" Click="OnScanClicked">
+                <StackPanel>
+                    <TextBlock Classes="Icon" Text="🔎" />
+                    <TextBlock Classes="Title" Text="Find in folder" />
+                </StackPanel>
+            </Button>
+
+        </UniformGrid>
+
+        <DockPanel Grid.Row="2" LastChildFill="True" Margin="0,16,0,0">
+            <Button DockPanel.Dock="Right" Content="⚙ Settings" Padding="10,4"
+                    Background="Transparent" BorderThickness="0" Opacity="0.6"
+                    Click="OnSettingsClicked" />
+            <TextBlock Text="Drop a video onto one of the three first cards to use it as input."
+                       Opacity="0.5" FontSize="12"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </DockPanel>
+
+    </Grid>
+
+</UserControl>

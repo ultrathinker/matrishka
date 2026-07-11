@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Matrishka.App/Matrishka.App.csproj" />
+    <Project Path="src/Matrishka.Cli/Matrishka.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Matrishka.Tests/Matrishka.Tests.csproj" />
+  </Folder>
+</Solution>

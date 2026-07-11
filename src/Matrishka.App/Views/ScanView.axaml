@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Matrishka.App.Views"
+             x:Class="Matrishka.App.Views.ScanView">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="20">
+
+        <v:WizardHeader Grid.Row="0" Name="Header" Title="Find matrishkas in a folder" />
+
+        <TextBlock Grid.Row="1" Margin="0,0,0,14" Opacity="0.75" FontSize="12" TextWrapping="Wrap"
+                   Text="Walks the folder recursively for video files and tries the password against each one. v0.3 has no magic bytes or structural fingerprint (by design, for deniability) — every candidate costs ~1 s of Argon2id, so large folders are slow but private." />
+
+        <Grid Grid.Row="2" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*">
+
+            <TextBlock Grid.Row="0" Text="Folder" FontWeight="SemiBold" Margin="0,0,0,6" />
+            <DockPanel Grid.Row="1" LastChildFill="True" Margin="0,0,0,14">
+                <Button DockPanel.Dock="Right" Content="Browse…" Click="OnPickFolder" />
+                <TextBox Name="FolderText" Watermark="/home/me/Movies" />
+            </DockPanel>
+
+            <TextBlock Grid.Row="2" Text="Password" FontWeight="SemiBold" Margin="0,0,0,6" />
+            <DockPanel Grid.Row="3" LastChildFill="True" Margin="0,0,0,14">
+                <ToggleButton DockPanel.Dock="Right" Name="ShowPassToggle" Content="👁" Width="36"
+                              Checked="OnToggleShow" Unchecked="OnToggleShow" />
+                <TextBox Name="PasswordBox" PasswordChar="●" />
+            </DockPanel>
+
+            <Grid Grid.Row="4" RowDefinitions="Auto,Auto" Margin="0,0,0,12">
+                <ProgressBar Grid.Row="0" Name="ScanProgress" Minimum="0" Maximum="1" Height="6" IsVisible="False" Margin="0,0,0,8" />
+                <TextBlock Grid.Row="1" Name="StatusText" TextWrapping="Wrap" Margin="0,0,0,8" />
+            </Grid>
+
+            <Button Grid.Row="5" Name="ActionButton" Content="Start scan"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Padding="0,12" FontSize="16" FontWeight="SemiBold"
+                    Margin="0,0,0,12" Click="OnScanClicked" />
+
+            <Grid Grid.Row="6" RowDefinitions="*">
+                <ScrollViewer Grid.Row="0">
+                    <ItemsControl Name="FoundList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border Padding="10,8" Margin="0,4" CornerRadius="4"
+                                        Background="{DynamicResource SystemRegionBrush}"
+                                        BorderBrush="{DynamicResource SystemBaseMediumLowColor}" BorderThickness="1">
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

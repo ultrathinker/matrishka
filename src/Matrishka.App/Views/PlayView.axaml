@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Matrishka.App.Views"
+             x:Class="Matrishka.App.Views.PlayView"
+             DragDrop.AllowDrop="True">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="20">
+
+        <v:WizardHeader Grid.Row="0" Name="Header" Title="Open secret video" />
+
+        <TextBlock Grid.Row="1" Margin="0,0,0,14" Opacity="0.75" FontSize="12" TextWrapping="Wrap"
+                   Text="Decrypts the hidden video on the fly and streams it to a player via a local HTTP loopback (127.0.0.1, Bearer token auth). Nothing decrypted is written to disk — closing the player removes the keys from memory." />
+
+        <StackPanel Grid.Row="2" Spacing="14">
+
+            <TextBlock Text="Matrishka file" FontWeight="SemiBold" />
+            <Border Padding="14" Background="{DynamicResource SystemRegionBrush}"
+                    BorderBrush="{DynamicResource SystemBaseMediumLowColor}" BorderThickness="1" CornerRadius="6">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="Browse…" Click="OnPickFile" />
+                    <TextBlock Name="FileText" VerticalAlignment="Center"
+                               Text="Drop a matrishka file here or click Browse" Opacity="0.6" />
+                </DockPanel>
+            </Border>
+
+            <TextBlock Text="Password" FontWeight="SemiBold" />
+            <DockPanel LastChildFill="True">
+                <ToggleButton DockPanel.Dock="Right" Name="ShowPassToggle" Content="👁" Width="36"
+                              Checked="OnToggleShow" Unchecked="OnToggleShow" />
+                <TextBox Name="PasswordBox" PasswordChar="●" />
+            </DockPanel>
+
+            <TextBlock Text="Player" FontWeight="SemiBold" />
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="Browse…" Click="OnPickPlayer" />
+                <TextBox Name="PlayerBox" />
+            </DockPanel>
+            <TextBlock Name="PlayerHint" FontSize="12" Opacity="0.65" TextWrapping="Wrap" />
+
+            <Border Padding="10,8" Margin="0,2,0,0" CornerRadius="4"
+                    Background="{DynamicResource SystemRegionBrush}"
+                    BorderBrush="{DynamicResource SystemBaseMediumLowColor}" BorderThickness="1">
+                <TextBlock FontSize="11" Opacity="0.75" TextWrapping="Wrap"
+                           Text="Why mpv? The decryption key for this session is passed to the player as an HTTP Authorization header. mpv (and the Windows wrapper mpv.net) is the only common player that accepts custom HTTP headers via a CLI flag — so the token never appears on the command line, in the URL, or in shell history. Other players (VLC, MPC-HC, Windows Media Player) would either ignore the token or require it in the URL, which would leak it into recent-file lists." />
+            </Border>
+
+            <TextBlock Name="StatusText" TextWrapping="Wrap" Margin="0,12,0,0" />
+
+            <Button Name="ActionButton" Content="Decrypt &amp; play"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Padding="0,12" FontSize="16" FontWeight="SemiBold"
+                    Margin="0,16,0,0" Click="OnPlayClicked" />
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

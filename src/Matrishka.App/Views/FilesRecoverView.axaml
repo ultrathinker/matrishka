@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Matrishka.App.Views"
+             x:Class="Matrishka.App.Views.FilesRecoverView"
+             DragDrop.AllowDrop="True">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="20">
+
+        <v:WizardHeader Grid.Row="0" Name="Header" Title="Recover files from a matrishka" />
+
+        <TextBlock Grid.Row="1" Margin="0,0,0,14" Opacity="0.75" FontSize="12" TextWrapping="Wrap"
+                   Text="Unpacks every file hidden in a matrishka and writes them into a folder. Files come back with their original names (plus a small prefix). The master password is required." />
+
+        <StackPanel Grid.Row="2" Spacing="14">
+
+            <TextBlock Text="Matrishka file" FontWeight="SemiBold" />
+            <Border Padding="14" Background="{DynamicResource SystemRegionBrush}"
+                    BorderBrush="{DynamicResource SystemBaseMediumLowColor}" BorderThickness="1" CornerRadius="6">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="Browse…" Click="OnPickFile" />
+                    <TextBlock Name="FileText" VerticalAlignment="Center"
+                               Text="Drop a matrishka file here or click Browse" Opacity="0.6" />
+                </DockPanel>
+            </Border>
+
+            <TextBlock Text="Master password" FontWeight="SemiBold" />
+            <DockPanel LastChildFill="True">
+                <ToggleButton DockPanel.Dock="Right" Name="ShowPassToggle" Content="👁" Width="36"
+                              Checked="OnToggleShow" Unchecked="OnToggleShow" />
+                <TextBox Name="MasterBox" PasswordChar="●" />
+            </DockPanel>
+
+            <TextBlock Text="Output folder" FontWeight="SemiBold" />
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="Browse…" Click="OnPickOutputFolder" />
+                <TextBox Name="OutputFolderText" Watermark="Where to put the recovered files…" />
+            </DockPanel>
+
+            <ProgressBar Name="RecoverProgress" Minimum="0" Maximum="1" Height="6" IsVisible="False" Margin="0,16,0,0" />
+
+            <TextBlock Name="StatusText" TextWrapping="Wrap" Margin="0,12,0,0" />
+
+            <ScrollViewer MaxHeight="200">
+                <StackPanel Name="ResultPanel" Spacing="4" IsVisible="False" />
+            </ScrollViewer>
+
+            <Button Name="ActionButton" Content="Recover files"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Padding="0,12" FontSize="16" FontWeight="SemiBold"
+                    Margin="0,16,0,0" Click="OnRecoverClicked" />
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Matrishka.App.Views"
+             x:Class="Matrishka.App.Views.FilesPackView">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="20">
+
+        <v:WizardHeader Grid.Row="0" Name="Header" Title="Hide files inside a video" />
+
+        <TextBlock Grid.Row="1" Margin="0,0,0,12" Opacity="0.75" FontSize="12" TextWrapping="Wrap"
+                   Text="Pack any kind of files — images, documents, archives, anything — into a single cover video. One master password unlocks them all; on recovery they come back with their original names." />
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,8,*">
+
+            <!-- Files column -->
+            <Border Grid.Column="0" Name="FilesDropHost" DragDrop.AllowDrop="True"
+                    Padding="10" CornerRadius="6" BorderThickness="1"
+                    Background="#15808080" BorderBrush="#50808080">
+                <DockPanel LastChildFill="True">
+                    <DockPanel DockPanel.Dock="Top" LastChildFill="True" Margin="0,0,0,6">
+                        <Button DockPanel.Dock="Right" Content="+ Add files" Click="OnAddFiles" />
+                        <TextBlock Text="📦  Files to hide" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <TextBlock DockPanel.Dock="Top" FontSize="11" Opacity="0.55" TextWrapping="Wrap"
+                               Margin="0,0,0,6"
+                               Text="Drop files anywhere in this column, or click + Add files. Up to 255 files; original filenames must be 64 bytes UTF-8 or shorter (about 60 latin characters)." />
+                    <ScrollViewer>
+                        <StackPanel Name="FilesHost" Spacing="4" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Cover + master column -->
+            <StackPanel Grid.Column="2" Spacing="8">
+                <Border Name="CoverDropHost" DragDrop.AllowDrop="True"
+                        Padding="10" CornerRadius="6" BorderThickness="1"
+                        Background="#15808080" BorderBrush="#50808080">
+                    <StackPanel>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,6">
+                            <Button DockPanel.Dock="Right" Content="…" Width="32" Height="28"
+                                    Padding="0" Click="OnPickCover" />
+                            <TextBlock Text="🎬  Cover video" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBlock Name="CoverText" Text="Drop a cover video here, or click …" Opacity="0.6" />
+                        <TextBlock Name="CoverFullText" FontSize="10" Opacity="0.55"
+                                   TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Master password (unlocks all files)" FontWeight="SemiBold" Margin="0,8,0,0" />
+                <DockPanel LastChildFill="True">
+                    <ToggleButton DockPanel.Dock="Right" Name="ShowPassToggle" Content="👁" Width="36"
+                                  Checked="OnToggleShow" Unchecked="OnToggleShow" />
+                    <TextBox Name="MasterBox" PasswordChar="●" />
+                </DockPanel>
+
+                <TextBlock Text="Output folder" FontWeight="SemiBold" Margin="0,8,0,0" />
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="Browse…" Click="OnPickOutputFolder" />
+                    <TextBox Name="OutputFolderText" Watermark="Defaults to cover folder…" />
+                </DockPanel>
+
+                <TextBlock Name="PatternHint" FontSize="10" Opacity="0.55" TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Spacing="6" Margin="0,12,0,0">
+            <ProgressBar Name="PackProgress" Minimum="0" Maximum="1" Height="6" IsVisible="False" />
+            <TextBlock Name="StatusText" TextWrapping="Wrap" />
+            <StackPanel Name="ResultPanel" Spacing="4" IsVisible="False" />
+            <Button Name="ActionButton" Content="Hide files"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Padding="0,12" FontSize="16" FontWeight="SemiBold"
+                    Click="OnHideClicked" />
+        </StackPanel>
+    </Grid>
+
+</UserControl>
