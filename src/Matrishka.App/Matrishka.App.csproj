@@ -35,10 +35,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.2.4" />
+    <PackageReference Include="Avalonia" Version="12.1.0" />
     <PackageReference Include="Avalonia.Desktop" Version="11.2.4" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.4" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.0" />
     <!-- Override the transitive Tmds.DBus.Protocol 0.20.0 (pulled in by Avalonia.X11 on
          Linux) which carries GHSA-xrw6-gwf8-vvr9 (high severity). 0.21.x is patched. -->
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
