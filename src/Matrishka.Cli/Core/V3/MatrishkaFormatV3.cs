@@ -7,7 +7,7 @@ namespace Matrishka.Core.V3;
 /// <para><b>Top-level layout</b> (file = cover + wrapper + body + tail):</para>
 /// <code>
 ///   [ cover bytes              : cover_size                                     ]
-///   [ container wrapper        : 0 / 16 / 14 / 8 B (MP4 free / MKV Void / AVI JUNK) ]
+///   [ container wrapper        : 0 / 16 / 9 / 8 B (MP4 free / MKV Void / AVI JUNK) ]
 ///   [ body                                                                       ]
 ///       [ secret regions, tightly packed (no gaps)                               ]
 ///       [ encrypted TOC region (variable, AEAD)                                  ]
