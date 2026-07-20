@@ -79,11 +79,11 @@ public static class CliRunner
                     string label = i < lbls.Length ? lbls[i] : "";
                     specs.Add(new SecretSpec(
                         new FileInfo(secs[i]),
-                        new SecureBuffer(System.Text.Encoding.UTF8.GetBytes(pws[i])),
+                        PasswordToSecureBuffer(pws[i]),
                         label));
                 }
                 using SecureBuffer? master = parse.GetValue(masterOpt) is string m
-                    ? new SecureBuffer(System.Text.Encoding.UTF8.GetBytes(m))
+                    ? PasswordToSecureBuffer(m)
                     : null;
 
                 try
@@ -290,5 +290,19 @@ public static class CliRunner
         MatrishkaLog.Logger.Error(ex, "CLI command failed: {Message}", ex.Message);
         Console.Error.WriteLine($"Error: {ex.Message}");
         return 1;
+    }
+
+    /// <summary>
+    /// Copies a CLI-supplied password string into a self-zeroing <see cref="SecureBuffer"/> via
+    /// <see cref="SecureBuffer.FromCharArray"/>, which wipes both the temporary UTF-8 byte array
+    /// and the working <c>char[]</c>. The source <see cref="string"/> itself is immutable and
+    /// still pinned by the GC until collection — this only clears the transient plaintext copies
+    /// we created on the way to the <see cref="SecureBuffer"/>.
+    /// </summary>
+    private static SecureBuffer PasswordToSecureBuffer(string password)
+    {
+        char[] chars = password.ToCharArray();
+        try { return SecureBuffer.FromCharArray(chars); }
+        finally { Array.Clear(chars, 0, chars.Length); }
     }
 }
