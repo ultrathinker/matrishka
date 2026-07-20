@@ -8,10 +8,12 @@
     <RootNamespace>Matrishka</RootNamespace>
     <InvariantGlobalization>true</InvariantGlobalization>
 
-    <!-- Single-file self-contained publish defaults. Override on the command line with
-         dotnet publish -r <rid> for cross-target builds. -->
-    <PublishSingleFile Condition="'$(PublishSingleFile)' == ''">true</PublishSingleFile>
-    <SelfContained Condition="'$(SelfContained)' == ''">true</SelfContained>
+    <!-- Single-file self-contained publish defaults. These only switch on when a RuntimeIdentifier
+         is supplied (e.g. via `dotnet publish -r linux-x64` or build.sh). Without a RID they stay
+         unset so a plain `dotnet build` / `dotnet clean` doesn't trip NETSDK1112
+         (SelfContained/PublishSingleFile require a single target RID). -->
+    <PublishSingleFile Condition="'$(PublishSingleFile)' == '' and '$(RuntimeIdentifier)' != ''">true</PublishSingleFile>
+    <SelfContained Condition="'$(SelfContained)' == '' and '$(RuntimeIdentifier)' != ''">true</SelfContained>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <DebugType>embedded</DebugType>
