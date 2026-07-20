@@ -62,8 +62,8 @@ See [Tests](#tests) below for running the test suite.
 | Format | Extensions | Wrapper | Stealth |
 |---|---|---|---|
 | **MP4 family** (ISO BMFF) | `.mp4` `.mov` `.m4v` `.3gp` `.3g2` | 16-byte `free` box | High (valid MP4 padding) |
-| **Matroska / WebM** (EBML) | `.mkv` `.webm` | none (appended) | Medium (most players ignore) |
-| **AVI** (RIFF) | `.avi` | none (appended) | Medium (most players ignore) |
+| **Matroska / WebM** (EBML) | `.mkv` `.webm` | 9 B EBML Void | Medium (most players ignore) |
+| **AVI** (RIFF) | `.avi` | 8 B RIFF JUNK | Medium (most players ignore) |
 
 Format is detected by content sniffing the first 16 bytes (file extension is informational). The `secret` can be **any binary** — it does not have to match the cover format.
 
@@ -201,7 +201,7 @@ individual (single secret) or master (count of secrets).
 ```
 [0 .. cover_size)                          — original cover (unmodified)
 [cover_size .. cover_size + W)             — container wrapper:
-                                               W = 16 B `free` (MP4), 14 B Void (MKV), 8 B JUNK (AVI)
+                                               W = 16 B `free` (MP4), 9 B Void (MKV), 8 B JUNK (AVI)
 [ body ]
     [ secret regions, tightly packed ]        — one AEAD region per secret (no gaps between them)
     [ encrypted TOC region (only if --master)] — nonce(12) | ciphertext(N) | mac(32)
@@ -274,7 +274,7 @@ so the tail looks identical.
    `HMAC-SHA256(chunk_index_be64 || ciphertext)` tag. The chunk index in the MAC input
    prevents reordering / swapping attacks.
 
-**Per-file overhead:** `wrapper (0/8/14/16) + 74 B fixed tail + slots_padded × 108 B +
+**Per-file overhead:** `wrapper (0/8/9/16) + 74 B fixed tail + slots_padded × 108 B +
 32 B per 1 MiB chunk per secret + padding up to the next 1 MiB`. For a single small
 secret the constant overhead is around 28 KB (dominated by the minimum 256-slot table);
 for a 1 GB secret it is ≈ 0.003 % of the secret size.
@@ -304,7 +304,7 @@ password").
 
 - ⚠ **Do NOT store matrishka files in media-server libraries** (Plex, Jellyfin, Emby, Kodi auto-organize, Handbrake batch transcoding). These will repack the container and destroy the hidden payload.
 - ⚠ **Forgetting the password = data loss.** No recovery.
-- ⚠ **MP4 covers are the most stealthy.** MKV/AVI have no native padding wrapper — encrypted bytes follow the container directly. Lenient players still play them, but `binwalk` will flag the trailing data.
+- ⚠ **MP4 covers are the most stealthy.** MKV/AVI wrap the tail in a small native element (EBML Void / RIFF JUNK), but the bulk of the payload still follows as trailing data. Lenient players still play them, but `binwalk` will flag the trailing data.
 - ⚠ **Do not use publicly known films as covers** for critical secrets — known-plaintext size-diff attacks become possible.
 
 ## Known limitations
@@ -331,11 +331,11 @@ dotnet test
 ```
 
 79 tests cover:
-- **Crypto:** NIST SP 800-38A AES-CTR vector, RFC 5869 HKDF vector, Argon2id determinism, chunked AEAD round-trip, bit-flip detection, MAC tampering detection (chunk + footer), chunk-index reordering rejection
+- **Crypto:** NIST SP 800-38A AES-CTR vector, RFC 5869 HKDF vector, Argon2id determinism, chunked AEAD round-trip, bit-flip detection, MAC tampering detection (chunk + tail), chunk-index reordering rejection
 - **Parsers:** MP4 box walker (multi-mdat, extended size, size=0 fix-up), EBML / RIFF sniffing
-- **Footer:** round-trip read/write, magic / version / cover-size validation, MAC tampering, backup-footer recovery, both-footers-corrupted rejection
+- **Tail / format:** `TailHeader` round-trip read/write, field-bounds validation (TOC offset/size, cover size, `slots_padded`), slot-count spec checks, tail-MAC tampering rejection
 - **Integration:** pack/extract round-trip on all container formats, wrong-password rejection, Range header parsing (3 forms), HTTP loopback server (auth, ranges, cross-chunk reads)
-- **Regressions:** `SecureBuffer.FromCharArray` zeros input, MP4 pre-sniff filter, `FooterRaw` auto-zero, `MpvLauncher` doesn't leak temp config on failure
+- **Regressions:** `SecureBuffer.FromCharArray` zeros input, MP4 pre-sniff filter, `MpvLauncher` doesn't leak temp config on failure
 
 ## Roadmap
 
